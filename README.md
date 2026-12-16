@@ -1,7 +1,6 @@
-# rcmes_humidheat_refactor
 # RCMES humid-heat analysis
 
-This repository contains a Python refactoring that reproduces and extends the analyses 
+This repository contains Python components for reproducing and extending the analyses 
 of the 2025-28 "Regional Climate Model Evaluation System" project that relate humid 
 heat to atmospheric rivers and monsoon activity in the western US.
 The original Matlab script is `rcmes_mainanalysis.m`.
@@ -38,7 +37,7 @@ results organized.
 
 Run the CLI as a module from the repository root. `PYTHONPATH=src` makes the
 package importable without relying on the current directory or running
-`cli.py` directly:
+`cli.py` directly. For example, to analyze the relative risk of humid heat associated with monsoon "hybrid flavor 1" days and then check the result against that originally obtained with MATLAB:
 
 ```bash
 PYTHONPATH=src python -m rcmes.cli analyze relative-risk \
@@ -47,10 +46,6 @@ PYTHONPATH=src python -m rcmes.cli analyze relative-risk \
   --flavor 1
 ```
 
-The NetCDF file contains coordinate-aware maps, including
-`relative_risk_monsoon`. The flavor-1 monsoon result has been checked against
-the MATLAB-produced map; the broader MATLAB parity suite also confirms
-full-grid relative-risk agreement to floating-point precision.
 
 ## Retrieve ERA5 and compute daily products
 
@@ -92,5 +87,4 @@ From the repository root, run:
 ```bash
 PYTHONPATH=src python -m pytest tests/unit tests/parity -q
 ```
-
 
